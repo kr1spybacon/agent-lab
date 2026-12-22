@@ -1,2 +1,2 @@
 # agent-lab
-for learning purpose
+hands on experience with agents
