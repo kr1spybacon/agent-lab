@@ -10,7 +10,7 @@ const rl = readline.createInterface({
 const messages: OpenAI.Chat.ChatCompletionMessageParam[] = [
     {
         role: 'system',
-        content: 'You are a helpfil assistant. Be brief',
+        content: 'You are helpful and concise. Be brief',
     }
 ]
 
@@ -24,9 +24,5 @@ while(true) {
     });
     const reply = await runAgent(messages);
     console.log('Agent: ', reply);
-    messages.push({
-        role: 'assistant',
-        content: reply,
-    });
 }
 rl.close();

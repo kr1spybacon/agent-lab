@@ -26,6 +26,8 @@ function isHidden(rel: string): boolean {
 
 export async function listFiles(): Promise<string> {
     const entries = await readdir(ROOT, { withFileTypes: true });
-    return entries.filter(entry => !isHidden(entry.name)).map(entry => entry.name + '/').join('\n');
+    return entries.filter(entry => !isHidden(entry.name)).map(entry => entry.isDirectory() ? entry.name + '/' : entry.name).join('\n');
+    // return entries.filter(entry => !isHidden(entry.name)).map(entry => entry.name + '/').join('\n');
 }
 // console.log(await listFiles());
+
